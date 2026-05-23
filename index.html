@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LogoDraw</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="control-panel">
+        <header class="brand">
+          <div class="mark">LD</div>
+          <div>
+            <h1>LogoDraw</h1>
+            <p>Programmable image-to-drawing engine</p>
+          </div>
+        </header>
+
+        <section class="panel-section">
+          <label class="drop-zone" for="imageInput">
+            <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" />
+            <span class="drop-title">Upload raster image</span>
+            <span class="drop-copy">PNG, JPEG, or WEBP</span>
+          </label>
+        </section>
+
+        <section class="panel-section compact-grid">
+          <label>
+            Message
+            <input id="messageInput" type="text" value="Happy Birthday Narayana" maxlength="72" />
+          </label>
+          <label>
+            Style
+            <select id="styleInput">
+              <option value="portrait" selected>Free-flow portrait</option>
+              <option value="lineart">Clean line art</option>
+            </select>
+          </label>
+          <label>
+            Detail
+            <input id="detailInput" type="range" min="18" max="72" value="42" />
+          </label>
+          <label>
+            Speed
+            <input id="speedInput" type="range" min="80" max="1200" value="420" />
+          </label>
+          <label>
+            Pen width
+            <input id="penWidthInput" type="range" min="1" max="5" value="2" />
+          </label>
+        </section>
+
+        <section class="panel-section actions">
+          <button id="processButton" type="button">Process image</button>
+          <button id="playButton" type="button" disabled>Play</button>
+          <button id="restartButton" type="button" disabled>Restart</button>
+          <button id="exportSvgButton" type="button" disabled>Export SVG</button>
+          <button id="exportBundleButton" type="button" disabled>Export .ldraw</button>
+        </section>
+
+        <section class="panel-section status-card">
+          <h2>Pipeline</h2>
+          <ol id="pipelineList">
+            <li data-stage="upload">Waiting for upload</li>
+            <li data-stage="preprocess">Preprocessing</li>
+            <li data-stage="vectorize">Vectorization</li>
+            <li data-stage="optimize">Traversal optimization</li>
+            <li data-stage="compile">Instruction compilation</li>
+            <li data-stage="render">Rendering ready</li>
+          </ol>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div class="topbar">
+          <div>
+            <h2>Procedural drawing stage</h2>
+            <p id="metrics">Upload an image to generate a replayable LogoDraw program.</p>
+          </div>
+          <div class="timeline">
+            <span id="progressLabel">0%</span>
+            <input id="timelineInput" type="range" min="0" max="1000" value="0" disabled />
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="drawingCanvas" width="1200" height="800"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
